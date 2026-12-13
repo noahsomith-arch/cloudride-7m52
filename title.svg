@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="160" viewBox="0 0 552 160">
+<defs>
+ <g id="letters" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path transform="translate(23 55) rotate(-9)" d="M12 38 Q11 51 4 62 M33 29 Q26 78 44 78 Q72 81 71 62 M43 2 Q53 7 60 17 M77 26 Q87 37 89 51"/>
+  <path transform="translate(120 37) rotate(-5)" d="M10 12L38 11 M4 35L45 33 M25 36 Q18 57 5 73 Q11 75 40 66 M34 55L43 75 M55 25L87 23 Q89 94 69 80 M69 4 Q68 60 49 83"/>
+  <path transform="translate(229 24)" d="M10 9L22 20 M6 39L21 38 Q23 62 8 77 Q13 69 30 75 Q50 84 92 78 M36 24L90 21 M72 3 Q76 74 59 60 M42 37L50 50"/>
+  <path transform="translate(342 28) rotate(4)" d="M46 4 Q44 46 46 71 M8 26 Q7 49 8 74 Q46 70 83 73 M84 23L83 77"/>
+  <path transform="translate(447 39) rotate(9)" d="M7 19L87 17 M38 2 Q26 30 12 47 Q38 46 82 44 M53 34L52 85 M3 67L92 64"/>
+ </g>
+ <path id="spark" d="M0 -15Q2 -2 11 0 Q2 2 0 15Q-2 2 -11 0Q-2 -2 0 -15" fill="#fff2ac"/>
+</defs>
+<use href="#letters" stroke="#ad658f" stroke-width="22" y="6"/>
+<use href="#letters" stroke="#ffabb6" stroke-width="21" y="3"/>
+<use href="#letters" stroke="#fffaf1" stroke-width="16"/>
+<path d="M57 46C48 40 30 34 35 23Q40 13 53 23 Q60 6 70 14Q82 21 57 46" fill="#ff91ab" stroke="#fff9eb" stroke-width="4"/>
+<path d="M43 24L45 23" stroke="white" stroke-width="4" stroke-linecap="round"/>
+<use href="#spark" x="18" y="64"/><use href="#spark" x="523" y="30"/>
+<use href="#spark" transform="translate(503 15) scale(.5)"/>
+<path d="M141 143 Q245 121 373 133 Q426 139 390 144 Q302 132 141 143Z" fill="#ffdfbb"/>
+</svg>

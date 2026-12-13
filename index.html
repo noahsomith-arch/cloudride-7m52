@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#6468b6">
+  <meta name="description" content="一张只属于我们的双人票。画一条轨道，陪我坐过云海，去下一次见面。">
+  <title>心动过山车 · 下一站，见面</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="draw">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="heart" d="M12 21C9 18 2 14 2 8.2 2 3 8 1 12 6c4-5 10-3 10 2.2C22 14 15 18 12 21Z"/>
+    <path id="music" d="M9 17V5L20 3v12M9 17a3.5 2.8 -18 1 0-7 2 3.5 2.8 -18 1 0 7-2ZM20 15a3.5 2.8 -18 1 0-7 2 3.5 2.8 -18 1 0 7-2Z"/>
+    <path id="again" d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>
+    <path id="pen" d="M4 15L15 4Q17 2 19 4L20 5Q22 7 20 9L9 20 3 21ZM13 6l5 5M4 15l5 5"/>
+    <path id="play" d="M7 4L20 12 7 20Z"/>
+  </defs>
+</svg>
+<main>
+  <div id="sky"></div>
+  <canvas id="view" aria-label="在天空中用手指或鼠标画一条过山车轨道"></canvas>
+  <header>
+    <div class="ticket"><svg viewBox="0 0 32 24"><path d="M2 3H30V9a3 3 0 0 0 0 6V21H2V15a3 3 0 0 0 0-6Z"/><path d="M21 4v16" stroke-dasharray="2 4"/><use href="#heart" fill="currentColor" stroke="none" transform="translate(5 5) scale(.57)"/></svg>双人票 <i>№ 0520</i></div>
+    <button id="sound" aria-label="开启音乐" aria-pressed="false" class="round"><svg viewBox="0 0 24 24"><use href="#music"/><path class="mute" d="M3 3l18 18" stroke-width="2.6"/></svg></button>
+  </header>
+  <section id="editor">
+    <h1><img src="title.svg" alt="心动过山车"><span>你画轨道，我陪你坐</span></h1>
+    <div class="bottom">
+      <div id="tip"><svg viewBox="0 0 24 24"><use href="#pen"/></svg><span>在天空中画一条线，或直接出发</span></div>
+      <div class="actions">
+        <button id="clear" class="secondary"><svg viewBox="0 0 24 24"><use href="#again"/></svg>重画</button>
+        <button id="start" class="primary"><svg viewBox="0 0 24 24"><use href="#heart"/></svg>一起出发</button>
+      </div>
+    </div>
+  </section>
+  <section id="riding">
+    <nav id="cameras" aria-label="乘车视角">
+      <button id="front" aria-pressed="true">看前方</button>
+      <button id="side" aria-pressed="false">看身旁</button>
+      <button id="duo" aria-pressed="false">双人</button>
+    </nav>
+    <div id="lookTip">左右滑动，转头看看我</div>
+    <button id="pause" class="round" aria-label="暂停"><svg viewBox="0 0 24 24" stroke-width="4"><path d="M8 6v12M16 6v12"/></svg></button>
+    <div id="journey"><b>想念</b><div><i></i><svg viewBox="0 0 24 24"><use href="#heart"/></svg></div><b>见面</b></div>
+    <div id="car"><svg viewBox="0 0 420 100" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="body" x2="0" y2="1"><stop stop-color="#ffdace"/><stop offset=".15" stop-color="#ff96a8"/><stop offset=".56" stop-color="#eb658b"/><stop offset="1" stop-color="#b74f80"/></linearGradient>
+        <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#ffeded"/><stop offset=".5" stop-color="#f494a6"/><stop offset="1" stop-color="#aa4774"/></linearGradient>
+      </defs>
+      <path d="M-5 0Q210 64 425 0V105H-5Z" fill="url(#body)" stroke="#ffeed2" stroke-width="5"/>
+      <path d="M-5 18Q210 78 425 18" stroke="#ffcfae" stroke-width="3" fill="none"/>
+      <path d="M65 104L45 55M355 104L375 55" stroke="#763e62" stroke-width="18"/>
+      <path d="M-10 47Q210 76 430 47" stroke="#733859" stroke-width="20" fill="none"/>
+      <path d="M-10 45Q210 74 430 45" stroke="url(#bar)" stroke-width="15" fill="none"/>
+      <path d="M-10 41Q210 70 430 41" stroke="#fff1d7" stroke-width="3" fill="none"/>
+      <g transform="translate(182 33) scale(2.33)" fill="#ff7896" stroke="#ffeed8" stroke-width="2"><use href="#heart"/></g>
+    </svg></div>
+  </section>
+  <section id="rest">
+    <h2>歇一会儿吧</h2>
+    <button class="primary" id="resume"><svg viewBox="0 0 24 24"><use href="#play"/></svg>继续坐</button>
+    <button class="secondary" id="exit">回去画轨道</button>
+  </section>
+  <section id="arrival" aria-live="polite">
+    <div class="notes">
+      <div>期待下一次见面</div>
+      <div>保持好心情</div>
+      <div>今天也是爱你的一天</div>
+      <div>照顾好自己</div>
+    </div>
+  </section>
+  <section id="end">
+    <div class="letter">
+      <img src="pair.svg" alt="坐在一起的小熊和小兔">
+      <h2>下一站，见面</h2>
+      <p>这次，隔着屏幕陪你坐过山车。<br>下次见面，先给你一个大大的拥抱。</p>
+      <div class="actions">
+        <button id="back" class="secondary"><svg viewBox="0 0 24 24"><use href="#pen"/></svg>重新画</button>
+        <button id="replay" class="primary"><svg viewBox="0 0 24 24"><use href="#heart"/></svg>再坐一次</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="ride.js"></script>
+<script src="app.js"></script>
+<script src="couple.js"></script>
+</body>
+</html>
